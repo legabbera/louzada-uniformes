@@ -1,12 +1,12 @@
 import { 
   Product, Customer, Opportunity, Sale, Receipt, SharedCatalog, 
-  CompanySettings, WhatsAppSettings, User, OpportunityStage, Sector, Category
+  CompanySettings, WhatsAppSettings, User, OpportunityStage, Sector, Category, ServiceNote
 } from '../types';
 import { 
   INITIAL_SECTORS, INITIAL_CATEGORIES, INITIAL_PRODUCTS, 
   INITIAL_CUSTOMERS, INITIAL_OPPORTUNITIES, INITIAL_SALES, 
   INITIAL_RECEIPTS, INITIAL_SHARED_CATALOGS, INITIAL_USERS, 
-  INITIAL_COMPANY_SETTINGS, INITIAL_WHATSAPP_SETTINGS 
+  INITIAL_COMPANY_SETTINGS, INITIAL_WHATSAPP_SETTINGS, INITIAL_SERVICE_NOTES 
 } from '../data/mockData';
 
 const STORAGE_KEYS = {
@@ -15,6 +15,7 @@ const STORAGE_KEYS = {
   OPPORTUNITIES: 'louzada_opportunities_v1',
   SALES: 'louzada_sales_v1',
   RECEIPTS: 'louzada_receipts_v1',
+  SERVICE_NOTES: 'louzada_service_notes_v1',
   SHARED_CATALOGS: 'louzada_shared_catalogs_v1',
   SETTINGS_COMPANY: 'louzada_settings_company_v1',
   SETTINGS_WHATSAPP: 'louzada_settings_whatsapp_v1',
@@ -450,6 +451,89 @@ class Store {
   public deleteReceipt(id: string): void {
     const receipts = this.getReceipts().filter(r => r.id !== id);
     this.save(STORAGE_KEYS.RECEIPTS, receipts);
+  }
+
+  // --- Service Notes Module ---
+  public getServiceNotes(): ServiceNote[] {
+    return this.load<ServiceNote[]>(STORAGE_KEYS.SERVICE_NOTES, INITIAL_SERVICE_NOTES);
+  }
+
+  public getServiceNoteById(id: string): ServiceNote | undefined {
+    return this.getServiceNotes().find(n => n.id === id);
+  }
+
+  public getNextServiceNoteNumber(): string {
+    const notes = this.getServiceNotes();
+    const count = notes.length + 1;
+    return `ORÇ-2026-${count.toString().padStart(3, '0')}`;
+  }
+
+  public saveServiceNote(note: Partial<ServiceNote>): ServiceNote {
+    const notes = this.getServiceNotes();
+    const existingIndex = notes.findIndex(n => n.id === note.id);
+
+    if (existingIndex >= 0) {
+      const updated: ServiceNote = {
+        ...notes[existingIndex],
+        ...note,
+      } as ServiceNote;
+      notes[existingIndex] = updated;
+      this.save(STORAGE_KEYS.SERVICE_NOTES, notes);
+      return updated;
+    } else {
+      const items = note.items || [];
+      const subtotal = items.reduce((sum, it) => sum + (it.total || 0), 0);
+      const discount = note.discount || 0;
+      const total = Math.max(0, subtotal - discount);
+
+      const newNote: ServiceNote = {
+        id: 'note-' + Date.now(),
+        noteNumber: note.noteNumber || this.getNextServiceNoteNumber(),
+        issueDate: note.issueDate || new Date().toISOString().split('T')[0],
+        status: note.status || 'orcamento',
+        customerId: note.customerId,
+        clientName: note.clientName || 'Cliente',
+        clientCnpjCpf: note.clientCnpjCpf || '',
+        clientIe: note.clientIe || '',
+        clientAddress: note.clientAddress || '',
+        clientNeighborhood: note.clientNeighborhood || '',
+        clientCity: note.clientCity || 'Itaboraí',
+        clientState: note.clientState || 'RJ',
+        clientZipCode: note.clientZipCode || '',
+        clientPhone: note.clientPhone || '',
+        clientWhatsapp: note.clientWhatsapp || '',
+        paymentMethodAndTerms: note.paymentMethodAndTerms || 'À combinar',
+        items: items,
+        subtotal: subtotal,
+        discount: discount,
+        total: total,
+        companyInfo: note.companyInfo || {
+          logoUrl: '',
+          activityDescription: 'Confecção de Uniformes, Roupas e Acessórios',
+          phones: '21 976295917',
+          website: 'www.louzadauniformes.com.br',
+          emails: 'contato@louzadauniformes.com.br - jane.louzadauniforme@gmail.com',
+          cnpj: '24.331.833/0001-01',
+          address: 'Rua 14, Lote 758, Quadra 26 - Aldeia da Prata',
+          cityStateZip: 'Itaboraí - RJ - CEP 24.858-036',
+          badgeTitle: 'ORÇ',
+        },
+        specialNotes: note.specialNotes || '',
+        sellerName: note.sellerName || 'FC Louzada',
+        buyerName: note.buyerName || 'Vemont',
+        buyerRole: note.buyerRole || 'COMPRAS',
+        format: note.format || 'A4',
+        createdAt: new Date().toISOString(),
+      };
+      notes.unshift(newNote);
+      this.save(STORAGE_KEYS.SERVICE_NOTES, notes);
+      return newNote;
+    }
+  }
+
+  public deleteServiceNote(id: string): void {
+    const notes = this.getServiceNotes().filter(n => n.id !== id);
+    this.save(STORAGE_KEYS.SERVICE_NOTES, notes);
   }
 
   // --- Shared Catalogs ---

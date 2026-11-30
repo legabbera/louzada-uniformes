@@ -26,6 +26,7 @@ import { CrmKanbanPage } from './pages/admin/CrmKanbanPage';
 import { OpportunitiesPage } from './pages/admin/OpportunitiesPage';
 import { SalesPage } from './pages/admin/SalesPage';
 import { ReceiptsPage } from './pages/admin/ReceiptsPage';
+import { ServiceNotesPage } from './pages/admin/ServiceNotesPage';
 import { ProductsPage } from './pages/admin/ProductsPage';
 import { SharedCatalogsPage } from './pages/admin/SharedCatalogsPage';
 import { WhatsAppCentralPage } from './pages/admin/WhatsAppCentralPage';
@@ -99,6 +100,15 @@ export function App() {
             onNavigate={navigate} 
             initialReceiptId={queryParams.get('receiptId')} 
             initialSaleId={queryParams.get('saleId')} 
+          />
+        );
+        break;
+      case '/admin/notas-servico':
+        adminContent = (
+          <ServiceNotesPage
+            onNavigate={navigate}
+            initialNoteId={queryParams.get('noteId')}
+            openNewOnMount={queryParams.get('new') === 'true'}
           />
         );
         break;

@@ -18,9 +18,17 @@ html {
   body {
     background: white !important;
     color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .no-print {
     display: none !important;
+  }
+  #service-note-print-area,
+  #receipt-print-area {
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
   }
 }
 

@@ -3,10 +3,12 @@ import {
   TrendingUp, Users, DollarSign, ShoppingCart, 
   Handshake, Target, ArrowUpRight, ArrowDownRight, 
   Calendar, Award, Sparkles, Receipt as ReceiptIcon, 
-  Clock, CheckCircle2, ChevronRight, Package, ArrowRight
+  Clock, CheckCircle2, ChevronRight, Package, ArrowRight,
+  FileText, Plus, MessageCircle, Printer
 } from 'lucide-react';
 import { store } from '../../services/store';
 import { formatCurrency, formatDate } from '../../utils/formatters';
+import { openServiceNoteWhatsApp } from './ServiceNotesPage';
 import { 
   ResponsiveContainer, AreaChart, Area, BarChart, Bar, 
   PieChart, Pie, Cell, XAxis, YAxis, Tooltip, CartesianGrid, Legend 
@@ -23,6 +25,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   const customers = store.getCustomers();
   const opportunities = store.getOpportunities();
   const products = store.getProducts();
+  const serviceNotes = store.getServiceNotes();
 
   // Financial and KPI calculations
   const totalRevenue = useMemo(() => {
@@ -119,6 +122,90 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
             Ano 2026
           </button>
         </div>
+      </div>
+
+      {/* Módulo em Destaque no Dashboard: Nota de Serviço & Orçamento (Celular / WhatsApp / PDF A4 e A5) */}
+      <div className="bg-gradient-to-br from-[#0B192C] via-slate-900 to-[#162a47] rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-slate-800 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
+              <FileText className="w-3.5 h-3.5" />
+              <span>Acesso Rápido Mobile • PDF A4/A5 & WhatsApp</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-black text-white">
+              Nota de Serviço & Orçamento
+            </h2>
+            <p className="text-xs text-slate-300 max-w-xl">
+              Emita notas de serviço pelo celular com espaço para logo quadrada, dados da empresa editáveis, envio imediato no WhatsApp e impressão em A4 ou A5.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <button
+              onClick={() => onNavigate('/admin/notas-servico?new=true')}
+              className="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Nova Nota de Serviço</span>
+            </button>
+            <button
+              onClick={() => onNavigate('/admin/notas-servico')}
+              className="px-4 py-3 bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm rounded-2xl flex items-center justify-center gap-1.5 transition"
+            >
+              <span>Ver Todas ({serviceNotes.length})</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Notas Recentes com Ações Diretas no Dashboard */}
+        {serviceNotes.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-white/10">
+            {serviceNotes.slice(0, 3).map((note) => (
+              <div
+                key={note.id}
+                className="bg-white/10 hover:bg-white/15 backdrop-blur-xs border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3 transition"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-black text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-lg">
+                      {note.noteNumber}
+                    </span>
+                    <span className="text-[11px] text-slate-300">
+                      {formatDate(note.issueDate)}
+                    </span>
+                  </div>
+                  <div className="font-bold text-sm text-white truncate">
+                    {note.clientName}
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-slate-300">
+                    <span>{note.items.length} itens • {note.sellerName}</span>
+                    <strong className="font-mono text-sm font-black text-emerald-400">
+                      {formatCurrency(note.total)}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                  <button
+                    onClick={() => openServiceNoteWhatsApp(note)}
+                    className="py-2 px-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </button>
+                  <button
+                    onClick={() => onNavigate(`/admin/notas-servico?noteId=${note.id}`)}
+                    className="py-2 px-2.5 bg-white text-slate-950 hover:bg-amber-400 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 transition"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>PDF A4 / A5</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* KPI Cards Grid */}

@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Users, Kanban, Handshake, ShoppingCart, 
   Receipt as ReceiptIcon, Package, FolderTree, MessageSquare, 
   Share2, BarChart3, Settings, LogOut, ExternalLink, Menu, 
-  X, ChevronRight, Plus, Bell, Search, ShieldCheck
+  X, ChevronRight, Plus, Bell, Search, ShieldCheck, FileText
 } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { store } from '../services/store';
@@ -41,6 +41,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         { label: 'CRM Funil (Kanban)', path: '/admin/crm', icon: Kanban },
         { label: 'Negociações', path: '/admin/negociacoes', icon: Handshake },
         { label: 'Controle de Vendas', path: '/admin/vendas', icon: ShoppingCart },
+        { label: 'Notas de Serviço (A4/A5)', path: '/admin/notas-servico', icon: FileText },
         { label: 'Recibos Digitais (A4/A5)', path: '/admin/recibos', icon: ReceiptIcon },
       ],
     },
@@ -69,7 +70,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row antialiased">
       {/* Mobile Header Bar */}
-      <div className="lg:hidden bg-[#0B192C] text-white p-4 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800">
+      <div className="lg:hidden bg-[#0B192C] text-white p-4 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800 no-print">
         <BrandLogo variant="light" size="sm" />
         <button
           onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
@@ -82,7 +83,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
       {/* Sidebar Navigation */}
       <aside className={`
-        fixed inset-y-0 left-0 z-50 w-72 bg-[#0B192C] text-slate-300 flex flex-col justify-between transition-transform duration-300 ease-in-out border-r border-slate-800/80
+        fixed inset-y-0 left-0 z-50 w-72 bg-[#0B192C] text-slate-300 flex flex-col justify-between transition-transform duration-300 ease-in-out border-r border-slate-800/80 no-print
         ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         lg:static lg:h-screen lg:shrink-0
       `}>

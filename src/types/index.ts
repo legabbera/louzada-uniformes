@@ -210,3 +210,68 @@ export interface WhatsAppSettings {
   receiptTemplate: string;
   catalogTemplate: string;
 }
+
+export interface ServiceNoteItem {
+  id: string;
+  itemNumber: number;
+  description: string;
+  categoryOrGender?: string;
+  size?: string;
+  quantity: number;
+  unitPrice: number;
+  total: number;
+  notes?: string;
+}
+
+export interface ServiceNoteCompanyInfo {
+  logoUrl?: string; // Logo em formato quadrado (aspect-square)
+  activityDescription: string;
+  phones: string;
+  website: string;
+  emails: string;
+  cnpj: string;
+  address: string;
+  cityStateZip: string;
+  badgeTitle: string;
+}
+
+export interface ServiceNote {
+  id: string;
+  noteNumber: string;
+  issueDate: string;
+  status: 'orcamento' | 'aprovado' | 'em_producao' | 'concluido' | 'cancelado';
+  
+  // Cliente
+  customerId?: string;
+  clientName: string;
+  clientCnpjCpf?: string;
+  clientIe?: string;
+  clientAddress?: string;
+  clientNeighborhood?: string;
+  clientCity?: string;
+  clientState?: string;
+  clientZipCode?: string;
+  clientPhone?: string;
+  clientWhatsapp?: string;
+  paymentMethodAndTerms: string;
+  
+  // Itens
+  items: ServiceNoteItem[];
+  subtotal: number;
+  discount: number;
+  total: number;
+  
+  // Empresa (editável)
+  companyInfo: ServiceNoteCompanyInfo;
+  
+  // Observações adicionais (ex: bordado bolso, etc.)
+  specialNotes?: string;
+  
+  // Assinaturas
+  sellerName: string;
+  buyerName: string;
+  buyerRole?: string;
+  format: 'A4' | 'A5';
+  createdAt: string;
+}
+
