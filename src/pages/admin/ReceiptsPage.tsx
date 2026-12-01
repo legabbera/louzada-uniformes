@@ -218,7 +218,7 @@ export const ReceiptsPage: React.FC<ReceiptsPageProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleOpenNew}
-            className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition"
+            className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-xs transition"
           >
             <Plus className="w-4 h-4" />
             <span>Emitir Novo Recibo</span>
@@ -536,7 +536,7 @@ export const ReceiptsPage: React.FC<ReceiptsPageProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-xs"
+                  className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-xs"
                 >
                   Salvar e Gerar Documento
                 </button>

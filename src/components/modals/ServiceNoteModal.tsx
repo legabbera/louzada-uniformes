@@ -533,7 +533,7 @@ export const ServiceNoteModal: React.FC<ServiceNoteModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAddItem()}
-                    className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-xl text-xs shadow-sm transition"
+                    className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl text-xs shadow-sm transition"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Adicionar Linha</span>
@@ -815,7 +815,7 @@ export const ServiceNoteModal: React.FC<ServiceNoteModalProps> = ({
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto px-7 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4" />
               <span>Salvar Nota de Serviço</span>

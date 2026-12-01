@@ -1,8 +1,8 @@
 import React from 'react';
 import { 
   ArrowRight, ShieldCheck, Sparkles, CheckCircle2, 
-  Layers, Users2, Award, Zap, Building2, PhoneCall,
-  UtensilsCrossed, HeartPulse, HardHat, ChevronRight, MessageCircle, Star
+  Users2, Award, Zap, PhoneCall,
+  UtensilsCrossed, ChevronRight, MessageCircle, Star, Flame, Coffee, Wine, ChefHat
 } from 'lucide-react';
 import { store } from '../../services/store';
 import { Product } from '../../types';
@@ -19,229 +19,221 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenQuoteModal,
   onOpenProductDetail,
 }) => {
-  const sectors = store.getSectors();
-  const featuredProducts = store.getProducts().filter(p => p.isFeatured && p.isActive).slice(0, 6);
+  const featuredProducts = store
+    .getProducts()
+    .filter(p => p.isFeatured && p.isActive && p.sectorId === 'gastronomia')
+    .slice(0, 6);
   const company = store.getCompanySettings();
 
   const handleWhatsAppDirect = () => {
-    const msg = 'Olá! Acessei o site da Louzada Uniformes e gostaria de solicitar uma proposta comercial para minha empresa.';
+    const msg = 'Olá! Acessei o site da Louzada Uniformes e gostaria de solicitar uma proposta comercial de uniformes para gastronomia.';
     window.open(buildWhatsAppLink(company.whatsapp, msg), '_blank');
   };
+
+  // Linhas dedicadas exclusivamente à Gastronomia & Hotelaria
+  const gastronomyLines = [
+    {
+      id: 'cat-dolmas',
+      badge: 'Linha 01 • Cozinha Quente',
+      title: 'Dólmãs & Jalecos de Chef',
+      description: 'Corte anatômico com tecidos respiráveis que dissipam calor, botões embutidos e resistência a lavagens industriais.',
+      imageUrl: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80',
+      icon: ChefHat,
+    },
+    {
+      id: 'cat-aventais',
+      badge: 'Linha 02 • Bar & Bistrô',
+      title: 'Aventais em Lona & Couro',
+      description: 'Estilo artesanal e sofisticado com alças cruzadas reguláveis, mosquetões metálicos e bolsos utilitários reforçados.',
+      imageUrl: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80',
+      icon: Coffee,
+    },
+    {
+      id: 'cat-salao',
+      badge: 'Linha 03 • Salão & Recepção',
+      title: 'Camisas & Polos de Salão',
+      description: 'Elegância para garçons, maitres, sommeliers e atendentes com tecidos Easy Care de fácil passadoria e caimento impecável.',
+      imageUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+      icon: Wine,
+    },
+    {
+      id: 'cat-calcas-chef',
+      badge: 'Linha 04 • Brigada & Confeitaria',
+      title: 'Calças Conforto Cozinha',
+      description: 'Mobilidade total para turnos intensos com sarja leve anti-encolhimento, cós ergonômico e acabamento de alta durabilidade.',
+      imageUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80',
+      icon: Flame,
+    },
+  ];
 
   const differentials = [
     {
       title: 'Modelagem Masculina & Feminina',
-      desc: 'Cortes exclusivos anatômicos respeitando a ergonomia e biotipos, garantindo elegância sem restringir o movimento.',
+      desc: 'Cortes exclusivos anatômicos respeitando a ergonomia e biotipos da brigada, garantindo elegância sem restringir os movimentos.',
       icon: Users2,
     },
     {
-      title: 'Conforto Térmico & Durabilidade',
-      desc: 'Tecidos de alta tecnologia têxtil: sarjas nobres, algodão respirável, microfibras com elastano e tratamentos fáceis de passar.',
-      icon: Sparkles,
+      title: 'Conforto Térmico na Cozinha',
+      desc: 'Tecidos de alta tecnologia têxtil: sarjas nobres, algodão respirável, telas Aero-Dry e acabamento Easy Care de fácil passadoria.',
+      icon: Flame,
     },
     {
-      title: 'Personalização de Marca Impecável',
-      desc: 'Bordado computadorizado de alta definição, silk-screen com tinta nobre e transfer digital DTF para reproduzir fielmente sua marca.',
+      title: 'Bordado Próprio de Alta Precisão',
+      desc: 'Bordado computadorizado de alta definição com a logo do seu restaurante, nome do chef e detalhes exclusivos no bolso ou gola.',
       icon: Award,
     },
     {
-      title: 'Soluções para os 4 Grandes Setores',
-      desc: 'Especialização técnica profunda em gastronomia, saúde, corporativo e operacional com padrões adequados a cada rotina.',
-      icon: Layers,
+      title: 'Especialistas em Alta Gastronomia',
+      desc: 'Foco total nas exigências técnicas de restaurantes, hotéis, bistrôs, cafeterias e confeitarias — resistência a calor e lavagens frequentes.',
+      icon: UtensilsCrossed,
     },
     {
-      title: 'Atendimento Consultivo B2B',
-      desc: 'Apoio no dimensionamento de grades de tamanhos, envio de catálogo exclusivo para a sua diretoria e facilidade de reposição.',
+      title: 'Atendimento Consultivo Personalizado',
+      desc: 'Apoio no dimensionamento da grade de tamanhos da equipe (do PP ao XG), envio de catálogo exclusivo e reposição contínua.',
       icon: ShieldCheck,
     },
     {
       title: 'Pontualidade de Entrega Garantida',
-      desc: 'Processo fabril estruturado com emissão de recibos digitais, acompanhamento de produção e despacho seguro para todo o país.',
+      desc: 'Processo fabril estruturado com emissão de notas de serviço e recibos digitais, acompanhamento de produção e entrega segura.',
       icon: Zap,
     },
   ];
 
   return (
     <div className="space-y-20 sm:space-y-28 overflow-hidden">
-      {/* 4.2 HERO SECTION */}
-      <section className="relative pt-8 sm:pt-16 pb-16 sm:pb-24 bg-gradient-to-b from-slate-100/70 via-white to-slate-50 border-b border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Column: Headlines & CTAs */}
-            <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs font-bold tracking-wide">
-                <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>CONFECÇÃO ESPECIALIZADA & VESTUÁRIO CORPORATIVO</span>
-              </div>
+      {/* HERO SECTION COM VÍDEO DE FUNDO E OVERLAY ELEGANTE EM VINHO #A33239 */}
+      <section className="relative min-h-[600px] sm:min-h-[680px] lg:min-h-[720px] flex items-center overflow-hidden bg-[#0D0A0B]">
+        {/* Vídeo Background Full-Bleed de Alta Gastronomia */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1600&q=80"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        >
+          <source src="https://assets.mixkit.co/videos/39535/39535-720.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/15875/15875-720.mp4" type="video/mp4" />
+        </video>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0B192C] tracking-tight leading-[1.12]">
-                Uniformes profissionais que{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 underline decoration-amber-400/40 decoration-wavy">
-                  vestem a identidade
-                </span>{' '}
-                da sua empresa.
-              </h1>
+        {/* Overlay Editorial Sofisticado (Profundidade Escura + Nuance Vinho #A33239) */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(105deg, rgba(11, 15, 25, 0.92) 0%, rgba(42, 12, 16, 0.80) 48%, rgba(11, 15, 25, 0.62) 100%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/85 via-transparent to-black/35" />
 
-              {/* Subheadline */}
-              <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Soluções em vestuário profissional com conforto, qualidade, funcionalidade e personalização exclusiva para sua equipe se destacar em qualquer segmento.
-              </p>
+        {/* Brilho sutil vinho nas bordas */}
+        <div className="absolute -left-24 top-1/3 w-96 h-96 bg-[#A33239]/25 rounded-full blur-3xl pointer-events-none" />
 
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
-                <button
-                  onClick={() => onNavigate('/catalogo')}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#0B192C] hover:bg-slate-800 text-amber-400 font-extrabold text-sm sm:text-base shadow-xl shadow-slate-900/15 hover:shadow-2xl transition transform hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <span>CONHEÇA NOSSO CATÁLOGO</span>
-                  <ArrowRight className="w-5 h-5 text-amber-400" />
-                </button>
-
-                <button
-                  onClick={() => onOpenQuoteModal()}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <span>SOLICITE UM ORÇAMENTO</span>
-                </button>
-              </div>
-
-              {/* Micro Trust Indicators */}
-              <div className="pt-4 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0 text-left">
-                <div>
-                  <div className="text-lg sm:text-2xl font-black text-[#0B192C]">+12.000</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Peças Entregues</div>
-                </div>
-                <div>
-                  <div className="text-lg sm:text-2xl font-black text-[#0B192C]">4 Setores</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Especializados</div>
-                </div>
-                <div>
-                  <div className="text-lg sm:text-2xl font-black text-amber-600">100%</div>
-                  <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Bordados Próprios</div>
-                </div>
-              </div>
+        {/* Conteúdo Elegante sobre o Vídeo */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+          <div className="max-w-3xl space-y-6 sm:space-y-8 text-center lg:text-left">
+            {/* Badge Superior */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#A33239]/90 border border-white/20 text-white text-xs font-extrabold tracking-widest uppercase shadow-lg backdrop-blur-xs">
+              <UtensilsCrossed className="w-3.5 h-3.5" />
+              <span>ALTA GASTRONOMIA & HOTELARIA • CONFECÇÃO EXCLUSIVA</span>
             </div>
 
-            {/* Right Column: Hero Visual Showcase */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                {/* Decorative background glow */}
-                <div className="absolute -inset-4 bg-gradient-to-tr from-amber-500/20 via-blue-500/10 to-transparent rounded-3xl blur-2xl -z-10" />
+            {/* Headline Principal — Destaque em MAIÚSCULAS com Vinho #A33239 */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.14] drop-shadow-sm">
+              Uniformes gastronômicos que{' '}
+              <span className="inline-block uppercase bg-[#A33239] text-white px-3.5 sm:px-4 py-1 rounded-xl shadow-xl shadow-[#A33239]/40 tracking-wide mt-1 sm:mt-2">
+                VESTEM A IDENTIDADE
+              </span>{' '}
+              da sua cozinha e salão.
+            </h1>
 
-                {/* Primary Photo Grid Collage */}
-                <div className="grid grid-cols-2 gap-3.5">
-                  <div className="space-y-3.5">
-                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-white">
-                      <img
-                        src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80"
-                        alt="Chef com dólmã profissional"
-                        className="w-full h-48 sm:h-56 object-cover hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-[#0B192C]/90 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
-                        Gastronomia
-                      </span>
-                    </div>
+            {/* Subheadline Refinada */}
+            <p className="text-base sm:text-lg text-slate-200/95 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Dólmãs, aventais artesanais e camisaria de salão desenvolvidos com conforto térmico, caimento impecável e bordado personalizado para restaurantes, chefs, bares e hotelaria.
+            </p>
 
-                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-white">
-                      <img
-                        src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
-                        alt="Scrub e jaleco para área da saúde"
-                        className="w-full h-40 sm:h-44 object-cover hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-[#0B192C]/90 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
-                        Saúde & Estética
-                      </span>
-                    </div>
-                  </div>
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button
+                onClick={() => onNavigate('/catalogo')}
+                className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#A33239] hover:bg-[#89272D] text-white font-extrabold text-sm sm:text-base shadow-xl shadow-[#A33239]/35 transition transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span>CONHEÇA NOSSO CATÁLOGO</span>
+                <ArrowRight className="w-5 h-5 text-white" />
+              </button>
 
-                  <div className="space-y-3.5 pt-6">
-                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-white">
-                      <img
-                        src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
-                        alt="Camisa social executiva e polo corporativa"
-                        className="w-full h-40 sm:h-44 object-cover hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-[#0B192C]/90 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
-                        Corporativo
-                      </span>
-                    </div>
+              <button
+                onClick={() => onOpenQuoteModal()}
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md font-extrabold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span>SOLICITE UM ORÇAMENTO</span>
+              </button>
+            </div>
 
-                    <div className="relative rounded-2xl overflow-hidden shadow-lg border border-white">
-                      <img
-                        src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80"
-                        alt="Uniformes operacionais e logística"
-                        className="w-full h-48 sm:h-56 object-cover hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute bottom-2 left-2 bg-[#0B192C]/90 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
-                        Operacional
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating pill badge */}
-                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2.5 px-5 flex items-center gap-3 shrink-0 whitespace-nowrap">
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-slate-900">Padrão Premium de Confecção</div>
-                    <div className="text-[10px] text-slate-500">Resistência a lavagens industriais</div>
-                  </div>
-                </div>
+            {/* Indicadores de Confiança */}
+            <div className="pt-6 grid grid-cols-3 gap-4 sm:gap-8 border-t border-white/15 max-w-xl mx-auto lg:mx-0 text-left">
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-white">+12.000</div>
+                <div className="text-[11px] sm:text-xs text-slate-300 font-medium">Peças Entregues</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-white">Gastronomia</div>
+                <div className="text-[11px] sm:text-xs text-slate-300 font-medium">Cozinha, Salão & Bar</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-black text-[#F1A8AE]">100%</div>
+                <div className="text-[11px] sm:text-xs text-slate-300 font-medium">Bordados Próprios</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4.3 APRESENTAÇÃO INSTITUCIONAL */}
+      {/* APRESENTAÇÃO INSTITUCIONAL */}
       <section id="empresa" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl p-8 sm:p-14 border border-slate-200/80 shadow-card relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl -z-10" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#A33239]/5 rounded-full blur-3xl -z-10" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="text-amber-600 text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
-                <Building2 className="w-4 h-4" />
-                Identidade & Posicionamento
+              <div className="text-[#A33239] text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+                <UtensilsCrossed className="w-4 h-4" />
+                Identidade & Posicionamento em Gastronomia
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-[#0B192C] tracking-tight">
-                Sua empresa merece uma equipe bem apresentada.
+                Sua cozinha e seu salão merecem uma equipe impecável.
               </h2>
               <div className="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
                 <p>
-                  A <strong>Louzada Uniformes</strong> desenvolve soluções em roupas profissionais masculinas e femininas, atendendo empresas que valorizam a apresentação, o conforto e a identidade de suas equipes.
+                  A <strong>Louzada Uniformes</strong> inicia sua coleção com dedicação exclusiva à <strong>Gastronomia & Hotelaria</strong>, desenvolvendo peças masculinas e femininas que unem apresentação refinada, conforto térmico e altíssima durabilidade.
                 </p>
                 <p>
-                  Cada segmento possui necessidades específicas. Por isso, a escolha dos uniformes considera o ambiente de trabalho, a rotina dos profissionais, a respirabilidade dos tecidos e a imagem de solidez que a sua marca deseja transmitir diariamente para o mercado.
+                  Cada detalhe — da escolha da sarja respirável ao acabamento dos aventais e bordados — é pensado para o ritmo intenso das cozinhas profissionais e para a elegância exigida no atendimento ao cliente no salão.
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
-                <span className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
+              <div className="pt-2 flex flex-wrap gap-3 text-xs font-semibold text-slate-700">
+                <span className="flex items-center gap-1.5 bg-[#FDF2F3] px-3 py-1.5 rounded-lg border border-[#F8D0D3] text-[#722227]">
+                  <CheckCircle2 className="w-4 h-4 text-[#A33239]" />
                   Grade de tamanhos do PP ao XG
                 </span>
-                <span className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                <span className="flex items-center gap-1.5 bg-[#FDF2F3] px-3 py-1.5 rounded-lg border border-[#F8D0D3] text-[#722227]">
+                  <CheckCircle2 className="w-4 h-4 text-[#A33239]" />
                   Modelagens masculinas e femininas dedicadas
                 </span>
-                <span className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600" />
+                <span className="flex items-center gap-1.5 bg-[#FDF2F3] px-3 py-1.5 rounded-lg border border-[#F8D0D3] text-[#722227]">
+                  <CheckCircle2 className="w-4 h-4 text-[#A33239]" />
                   Bordado de alta precisão
                 </span>
               </div>
             </div>
 
             <div className="lg:col-span-4 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <div className="text-xs font-bold text-[#A33239] uppercase tracking-wider">
                 Nosso Compromisso
               </div>
-              <blockquote className="text-sm font-medium text-slate-800 italic leading-snug border-l-3 border-amber-500 pl-3">
-                “Vista sua equipe com profissionalismo. Valorize sua marca em cada detalhe.”
+              <blockquote className="text-sm font-medium text-slate-800 italic leading-snug border-l-4 border-[#A33239] pl-3">
+                “Vista sua brigada com profissionalismo. Valorize a experiência gastronômica da sua marca em cada detalhe.”
               </blockquote>
               <div className="text-xs text-slate-500">
                 — Direção Louzada Uniformes
@@ -250,7 +242,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="pt-2">
                 <button
                   onClick={() => onOpenQuoteModal()}
-                  className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition shadow-sm"
+                  className="w-full py-3 rounded-xl bg-[#A33239] hover:bg-[#89272D] text-white font-bold text-xs transition shadow-sm"
                 >
                   Solicitar Consulta com Especialista
                 </button>
@@ -260,71 +252,61 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4.4 SEÇÃO DE SEGMENTOS — 4 GRANDES SETORES */}
+      {/* SEÇÃO EXCLUSIVA: LINHAS DE GASTRONOMIA (SUBSTITUI OS 4 SETORES ANTIGOS) */}
       <section id="segmentos" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="text-amber-600 text-xs font-extrabold uppercase tracking-wider">
-            Especialização Setorial
+          <div className="text-[#A33239] text-xs font-extrabold uppercase tracking-wider">
+            Especialização em Gastronomia & Hotelaria
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-[#0B192C] tracking-tight">
-            Soluções completas para quatro grandes setores
+            Soluções sob medida da cozinha ao salão
           </h2>
           <p className="text-sm sm:text-base text-slate-600">
-            Conheça as linhas projetadas especialmente para as exigências técnicas e visuais da sua área de atuação.
+            Atuamos hoje com foco total no universo gastronômico para entregar excelência máxima em cada peça — expandindo futuramente para novos segmentos.
           </p>
         </div>
 
-        {/* 4 Cards Grid */}
+        {/* 4 Pilares da Gastronomia */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {sectors.map((sector) => {
-            const iconsMap: Record<string, any> = {
-              UtensilsCrossed: UtensilsCrossed,
-              HeartPulse: HeartPulse,
-              Building2: Building2,
-              HardHat: HardHat,
-            };
-            const SectorIcon = iconsMap[sector.iconName] || Layers;
-
+          {gastronomyLines.map((line) => {
+            const LineIcon = line.icon;
             return (
               <div
-                key={sector.id}
+                key={line.id}
                 className="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {/* Photo with overlay */}
                   <div className="relative aspect-4/3 overflow-hidden bg-slate-100">
                     <img
-                      src={sector.imageUrl}
-                      alt={sector.name}
-                      className="w-full h-full object-cover group-hover:scale-108 transition duration-500"
+                      src={line.imageUrl}
+                      alt={line.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/85 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-3 text-white flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
-                        <SectorIcon className="w-4 h-4" />
+                      <div className="w-7 h-7 rounded-lg bg-[#A33239] text-white flex items-center justify-center shrink-0 shadow">
+                        <LineIcon className="w-4 h-4" />
                       </div>
-                      <span className="font-bold text-xs uppercase tracking-wider drop-shadow-xs">
-                        Setor {sector.id === 'gastronomia' ? '01' : sector.id === 'saude' ? '02' : sector.id === 'corporativo' ? '03' : '04'}
+                      <span className="font-bold text-[11px] uppercase tracking-wider drop-shadow-xs">
+                        {line.badge}
                       </span>
                     </div>
                   </div>
 
-                  {/* Text Details */}
                   <div className="p-5 space-y-2.5">
-                    <h3 className="font-black text-slate-900 text-lg leading-tight group-hover:text-amber-600 transition">
-                      {sector.name}
+                    <h3 className="font-black text-slate-900 text-lg leading-tight group-hover:text-[#A33239] transition">
+                      {line.title}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                      {sector.description}
+                      {line.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Button Action */}
                 <div className="p-5 pt-0">
                   <button
-                    onClick={() => onNavigate(`/catalogo?setor=${sector.id}`)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#0B192C] text-slate-800 hover:text-amber-400 font-bold text-xs flex items-center justify-center gap-1.5 transition group/btn"
+                    onClick={() => onNavigate(`/catalogo?categoria=${line.id}`)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#A33239] text-slate-800 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition group/btn"
                   >
                     <span>CONHECER MODELOS</span>
                     <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -336,17 +318,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4.5 SEÇÃO DE DIFERENCIAIS */}
+      {/* SEÇÃO DE DIFERENCIAIS */}
       <section id="diferenciais" className="bg-[#0B192C] text-white py-16 sm:py-24 relative overflow-hidden">
+        <div className="absolute -right-24 -top-24 w-96 h-96 bg-[#A33239]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-wider">
+            <span className="text-[#F1A8AE] text-xs font-bold uppercase tracking-wider">
               Diferenciais Louzada
             </span>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-              Por que empresas escolhem nossos uniformes?
+              Por que chefs e restaurantes escolhem nossos uniformes?
             </h2>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-300">
               Unimos rigor técnico na escolha dos tecidos a uma experiência de compra ágil, consultiva e com garantia de reposição contínua.
             </p>
           </div>
@@ -357,12 +340,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               return (
                 <div
                   key={index}
-                  className="bg-slate-800/60 backdrop-blur-xs p-6 rounded-2xl border border-slate-700/60 hover:border-amber-500/50 transition group space-y-3"
+                  className="bg-slate-800/60 backdrop-blur-xs p-6 rounded-2xl border border-slate-700/60 hover:border-[#A33239] transition group space-y-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                  <div className="w-10 h-10 rounded-xl bg-[#A33239]/20 text-[#F1A8AE] flex items-center justify-center group-hover:bg-[#A33239] group-hover:text-white transition">
                     <IconComp className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition">
+                  <h3 className="text-base font-bold text-white group-hover:text-[#F8D0D3] transition">
                     {diff.title}
                   </h3>
                   <p className="text-xs text-slate-400 leading-relaxed">
@@ -375,26 +358,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4.6 VITRINE DE PRODUTOS EM DESTAQUE */}
+      {/* VITRINE DE PRODUTOS DE GASTRONOMIA EM DESTAQUE */}
       <section id="vitrine" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
           <div>
-            <span className="text-amber-600 text-xs font-extrabold uppercase tracking-wider">
-              Destaques de Coleção
+            <span className="text-[#A33239] text-xs font-extrabold uppercase tracking-wider">
+              Coleção Gastronomia
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#0B192C] tracking-tight">
               Modelos Mais Solicitados
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Peças de alta rotatividade com acabamento superior e disponibilidade de personalização.
+              Peças de alta rotatividade com acabamento superior e disponibilidade de bordado personalizado.
             </p>
           </div>
 
           <button
             onClick={() => onNavigate('/catalogo')}
-            className="flex items-center gap-2 text-xs font-bold text-amber-600 hover:text-amber-700 bg-amber-50 hover:bg-amber-100 px-4 py-2.5 rounded-xl border border-amber-200 transition"
+            className="flex items-center gap-2 text-xs font-bold text-[#A33239] hover:text-white bg-[#FDF2F3] hover:bg-[#A33239] px-4 py-2.5 rounded-xl border border-[#F1A8AE] transition"
           >
-            <span>Ver Todo o Catálogo Digital ({store.getProducts().length} itens)</span>
+            <span>Ver Todo o Catálogo de Gastronomia ({featuredProducts.length} itens)</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -407,7 +390,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="group bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-card hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                {/* Image */}
                 <div 
                   onClick={() => onOpenProductDetail(prod)}
                   className="relative aspect-4/3 overflow-hidden bg-slate-100 cursor-pointer"
@@ -417,7 +399,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     alt={prod.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-[#0B192C]/85 backdrop-blur-xs text-amber-400 font-mono text-[10px] font-bold px-2 py-0.5 rounded">
+                  <div className="absolute top-3 left-3 bg-[#0B192C]/85 backdrop-blur-xs text-[#F8D0D3] font-mono text-[10px] font-bold px-2 py-0.5 rounded">
                     {prod.sku}
                   </div>
                   <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize shadow-xs">
@@ -425,14 +407,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* Info */}
                 <div className="p-5 space-y-2">
-                  <div className="text-[11px] font-bold text-amber-600 uppercase tracking-wide">
+                  <div className="text-[11px] font-bold text-[#A33239] uppercase tracking-wide">
                     {prod.categoryName}
                   </div>
                   <h3 
                     onClick={() => onOpenProductDetail(prod)}
-                    className="font-bold text-slate-900 text-base leading-tight hover:text-amber-600 transition cursor-pointer"
+                    className="font-bold text-slate-900 text-base leading-tight hover:text-[#A33239] transition cursor-pointer"
                   >
                     {prod.name}
                   </h3>
@@ -440,7 +421,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {prod.shortDescription}
                   </p>
 
-                  {/* Colors Preview */}
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap">
                     <span className="text-[10px] text-slate-400 font-medium">Cores:</span>
                     {prod.colors.slice(0, 3).map((col, idx) => (
@@ -455,7 +435,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              {/* Price and Buttons */}
               <div className="p-5 pt-0 border-t border-slate-100 mt-2">
                 <div className="flex items-center justify-between mb-3 pt-3">
                   {prod.showPricePublic && prod.referencePrice > 0 ? (
@@ -481,7 +460,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                   <button
                     onClick={() => onOpenQuoteModal(prod)}
-                    className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition shadow-2xs"
+                    className="w-full py-2 rounded-xl bg-[#A33239] hover:bg-[#89272D] text-white font-bold text-xs transition shadow-2xs"
                   >
                     Orçar Peça
                   </button>
@@ -492,20 +471,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* SOCIAL PROOF / CLIENTES ATENDIDOS */}
-      <section className="bg-slate-100/70 py-14 border-y border-slate-200/80">
+      {/* SOCIAL PROOF / DEPOIMENTOS 100% GASTRONOMIA */}
+      <section id="depoimentos" className="bg-slate-100/70 py-14 border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-1">
-            <div className="flex justify-center gap-1 text-amber-500 mb-2">
+            <div className="flex justify-center gap-1 text-[#A33239] mb-2">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-amber-500" />
+                <Star key={i} className="w-4 h-4 fill-[#A33239]" />
               ))}
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-              Aprovado por empresas e gestores em todo o Brasil
+              Aprovado por restaurantes, bistrôs e chefs exigentes
             </h3>
             <p className="text-xs text-slate-500">
-              Confira a opinião de quem padronizou a equipe com a Louzada Uniformes
+              Confira a opinião de quem padronizou sua cozinha e salão com a Louzada Uniformes
             </p>
           </div>
 
@@ -515,55 +494,55 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 “Renovamos as dólmãs dos chefs e os aventais dos atendentes do restaurante. O tecido aguenta a rotina pesada da cozinha sem desbotar e o bordado da nossa logo ficou com acabamento de alta costura.”
               </p>
               <div className="border-t border-slate-100 pt-3">
-                <div className="font-bold text-xs text-slate-900">Marcelo Guimarães</div>
+                <div className="font-bold text-xs text-slate-900">Chef Marcelo Guimarães</div>
                 <div className="text-[11px] text-slate-500">Restaurante Sabor & Arte — Moema, SP</div>
               </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
               <p className="text-xs text-slate-600 italic leading-relaxed">
-                “Os scrubs com elastano são os mais confortáveis que nossas médicas já usaram. Caimento impecável, não amassam no plantão e o atendimento comercial para tirar dúvidas de tamanhos foi excelente.”
+                “Os aventais bistrô com alça em couro e as camisas pretas de salão transformaram o visual do nosso atendimento. Nossos clientes sempre elogiam a apresentação impecável da equipe.”
               </p>
               <div className="border-t border-slate-100 pt-3">
-                <div className="font-bold text-xs text-slate-900">Dra. Camila Siqueira</div>
-                <div className="text-[11px] text-slate-500">Clínica Dermatológica DermaLife — Itaim Bibi, SP</div>
+                <div className="font-bold text-xs text-slate-900">Fernanda Vasconcelos</div>
+                <div className="text-[11px] text-slate-500">Bistrô & Cafeteria Casa Brava — Niterói, RJ</div>
               </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
               <p className="text-xs text-slate-600 italic leading-relaxed">
-                “Contrato de 150 colaboradores atendido com pontualidade impecável. As calças cargo industriais e camisas com refletivo trouxeram segurança e padronização visual para os nossos motoristas.”
+                “Padronizamos toda a cozinha e o salão do hotel com a Louzada. Pontualidade impecável na entrega, tecidos fresquinhos para o calor do fogão e facilidade total na reposição de peças.”
               </p>
               <div className="border-t border-slate-100 pt-3">
-                <div className="font-bold text-xs text-slate-900">Rodrigo Albuquerque</div>
-                <div className="text-[11px] text-slate-500">Albuquerque Logística Integrada — Campinas, SP</div>
+                <div className="font-bold text-xs text-slate-900">Ricardo Mendes</div>
+                <div className="text-[11px] text-slate-500">Hotel & Restaurante Vista Mar — Rio de Janeiro, RJ</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4.7 CTA COMERCIAL */}
+      {/* CTA COMERCIAL */}
       <section id="contato" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-        <div className="bg-gradient-to-br from-[#0B192C] via-[#1E3E62] to-[#0B192C] rounded-3xl p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl border border-slate-800">
+        <div className="bg-gradient-to-br from-[#0B192C] via-[#3A1116] to-[#0B192C] rounded-3xl p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl border border-[#A33239]/40">
           <div className="relative z-10 max-w-2xl space-y-6">
-            <span className="text-amber-400 text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <span className="text-[#F1A8AE] text-xs font-bold uppercase tracking-wider flex items-center gap-2">
               <PhoneCall className="w-4 h-4" />
               Proposta Comercial Sem Compromisso
             </span>
 
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              Vamos vestir sua equipe com a identidade da sua empresa?
+              Vamos vestir sua cozinha e salão com a identidade da sua marca?
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Entre em contato com nossa equipe comercial e receba uma proposta personalizada com catálogo de amostras, tabela de medidas e condições especiais para faturamento PJ.
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Entre em contato com nossa equipe comercial e receba uma proposta personalizada com modelos de dólmãs, aventais e camisas de salão, tabela de medidas e bordado sob medida.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
               <button
                 onClick={handleWhatsAppDirect}
-                className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-xl shadow-emerald-500/25 transition transform hover:scale-105"
+                className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-600/25 transition transform hover:scale-105"
               >
                 <MessageCircle className="w-5 h-5 fill-white" />
                 <span>SOLICITAR ORÇAMENTO PELO WHATSAPP</span>
@@ -571,7 +550,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
               <button
                 onClick={() => onOpenQuoteModal()}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#A33239] hover:bg-[#89272D] text-white font-extrabold text-sm shadow-md border border-white/15 transition"
               >
                 <span>Preencher Formulário Online</span>
               </button>

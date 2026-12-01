@@ -61,7 +61,7 @@ export const OpportunitiesPage: React.FC<OpportunitiesPageProps> = ({ onNavigate
 
         <button
           onClick={() => onNavigate('/admin/crm?action=new')}
-          className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition"
+          className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-xs transition"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Negociação</span>

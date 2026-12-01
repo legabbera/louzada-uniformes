@@ -9,7 +9,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const company = store.getCompanySettings();
-  const sectors = store.getSectors();
+  const categories = store.getCategories();
 
   return (
     <footer className="bg-[#0B192C] text-slate-300 pt-16 pb-12 border-t border-slate-800">
@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo variant="light" size="lg" showTagline={true} />
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm mt-3">
-              Especialistas em uniformes profissionais e vestuário corporativo masculino e feminino. Unimos ergonomia, tecidos tecnológicos, modelagem impecável e personalização para fortalecer a marca da sua empresa.
+              Especialistas em uniformes profissionais para alta gastronomia, cozinhas, salões, bares e hotelaria. Unimos tecidos tecnológicos, conforto térmico, modelagem impecável e bordado próprio para fortalecer sua marca.
             </p>
             <div className="pt-2 flex items-center gap-3">
               <a
@@ -43,40 +43,40 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-white font-bold text-sm tracking-wider uppercase">Navegação</h4>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
-                <button onClick={() => onNavigate('/')} className="hover:text-amber-400 transition">Início</button>
+                <button onClick={() => onNavigate('/')} className="hover:text-[#F1A8AE] transition">Início</button>
               </li>
               <li>
-                <button onClick={() => onNavigate('/catalogo')} className="hover:text-amber-400 transition">Catálogo Digital</button>
+                <button onClick={() => onNavigate('/catalogo')} className="hover:text-[#F1A8AE] transition">Catálogo Gastronomia</button>
               </li>
               <li>
-                <a href="#diferenciais" className="hover:text-amber-400 transition">Diferenciais Técnicos</a>
+                <a href="#diferenciais" className="hover:text-[#F1A8AE] transition">Diferenciais Técnicos</a>
               </li>
               <li>
-                <a href="#empresa" className="hover:text-amber-400 transition">Nossa Empresa</a>
+                <a href="#empresa" className="hover:text-[#F1A8AE] transition">Nossa Empresa</a>
               </li>
               <li>
-                <a href="#depoimentos" className="hover:text-amber-400 transition">Casos de Sucesso</a>
+                <a href="#depoimentos" className="hover:text-[#F1A8AE] transition">Casos de Sucesso</a>
               </li>
               <li>
-                <button onClick={() => onNavigate('/admin')} className="text-amber-400 hover:text-amber-300 font-medium transition flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                <button onClick={() => onNavigate('/admin')} className="text-[#F1A8AE] hover:text-white font-medium transition flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#A33239]" />
                   Painel de Gestão (CRM)
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Sectors */}
+          {/* Column 3: Gastronomy Lines */}
           <div className="space-y-3">
-            <h4 className="text-white font-bold text-sm tracking-wider uppercase">Segmentos</h4>
+            <h4 className="text-white font-bold text-sm tracking-wider uppercase">Linha Gastronomia</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              {sectors.map((s) => (
-                <li key={s.id}>
+              {categories.map((cat) => (
+                <li key={cat.id}>
                   <button 
-                    onClick={() => onNavigate(`/catalogo?setor=${s.id}`)}
-                    className="hover:text-amber-400 text-left transition line-clamp-1"
+                    onClick={() => onNavigate(`/catalogo?categoria=${cat.id}`)}
+                    className="hover:text-[#F1A8AE] text-left transition line-clamp-1"
                   >
-                    {s.name}
+                    {cat.name}
                   </button>
                 </li>
               ))}
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-white font-bold text-sm tracking-wider uppercase">Fale Conosco</h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#E5747D] shrink-0 mt-0.5" />
                 <span>{company.phone}</span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -96,11 +96,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <span>(WhatsApp) {company.whatsapp}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#E5747D] shrink-0 mt-0.5" />
                 <span className="break-all">{company.email}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#E5747D] shrink-0 mt-0.5" />
                 <span className="text-xs">{company.address}, {company.neighborhood} - {company.city}/{company.state}</span>
               </li>
               <li className="flex items-center gap-2.5 text-xs text-slate-400 pt-1">
@@ -121,7 +121,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="hover:text-slate-400 cursor-pointer">Política de Privacidade</span>
             <span className="hover:text-slate-400 cursor-pointer">Termos de Fornecimento</span>
             <span className="flex items-center gap-1 text-slate-400">
-              Feito com <Heart className="w-3 h-3 text-red-500 fill-red-500" /> para equipes profissionais
+              Feito com <Heart className="w-3 h-3 text-[#A33239] fill-[#A33239]" /> para equipes de gastronomia
             </span>
           </div>
         </div>

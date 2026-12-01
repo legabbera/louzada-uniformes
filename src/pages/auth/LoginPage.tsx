@@ -95,7 +95,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, onNavigate
               <button
                 type="button"
                 onClick={handleQuickSeller}
-                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-xs transition"
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition"
               >
                 <UserCheck className="w-4 h-4 text-slate-950" />
                 <span>💼 Consultor Vendas</span>

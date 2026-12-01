@@ -153,6 +153,7 @@ export function App() {
         {cleanPath === '/catalogo' ? (
           <CatalogPage
             initialSector={queryParams.get('setor') as any}
+            initialCategory={queryParams.get('categoria')}
             onOpenProductDetail={handleOpenProductDetail}
             onOpenQuoteModal={handleOpenQuoteModal}
             onNavigate={navigate}

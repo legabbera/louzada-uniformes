@@ -192,7 +192,7 @@ export const SettingsPage: React.FC = () => {
 
           <button
             type="submit"
-            className="flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-md transition"
+            className="flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-md transition"
           >
             <Save className="w-4 h-4" />
             <span>Salvar Alterações</span>

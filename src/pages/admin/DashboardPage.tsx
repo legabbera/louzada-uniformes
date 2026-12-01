@@ -67,7 +67,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
 
   // Chart: Sales by Sector
   const sectorData = [
-    { name: 'Gastronomia', value: 35, color: '#D97706' },
+    { name: 'Gastronomia', value: 35, color: '#A33239' },
     { name: 'Saúde & Estética', value: 28, color: '#10B981' },
     { name: 'Corporativo', value: 22, color: '#2563EB' },
     { name: 'Operacional', value: 15, color: '#6366F1' },
@@ -143,7 +143,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <button
               onClick={() => onNavigate('/admin/notas-servico?new=true')}
-              className="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95"
+              className="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-white font-black text-xs sm:text-sm rounded-2xl shadow-lg flex items-center justify-center gap-2 transition active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Nova Nota de Serviço</span>
@@ -295,8 +295,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
               <AreaChart data={monthlyData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorFaturamento" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D97706" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#D97706" stopOpacity={0.0}/>
+                    <stop offset="5%" stopColor="#A33239" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#A33239" stopOpacity={0.0}/>
                   </linearGradient>
                   <linearGradient id="colorNegociado" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#0B192C" stopOpacity={0.2}/>
@@ -310,7 +310,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
                   formatter={(value: any) => [formatCurrency(Number(value)), '']}
                   contentStyle={{ backgroundColor: '#0B192C', borderRadius: '12px', color: '#fff', fontSize: '12px' }}
                 />
-                <Area type="monotone" dataKey="faturamento" name="Faturamento Realizado" stroke="#D97706" strokeWidth={3} fillOpacity={1} fill="url(#colorFaturamento)" />
+                <Area type="monotone" dataKey="faturamento" name="Faturamento Realizado" stroke="#A33239" strokeWidth={3} fillOpacity={1} fill="url(#colorFaturamento)" />
                 <Area type="monotone" dataKey="negociado" name="Pipeline Negociado" stroke="#0B192C" strokeWidth={2} strokeDasharray="4 4" fillOpacity={1} fill="url(#colorNegociado)" />
               </AreaChart>
             </ResponsiveContainer>

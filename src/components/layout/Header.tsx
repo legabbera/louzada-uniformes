@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrandLogo } from '../common/BrandLogo';
-import { MessageCircle, Menu, X, ArrowRight, ShieldCheck, ChevronDown, PhoneCall } from 'lucide-react';
+import { MessageCircle, Menu, X, ArrowRight, ShieldCheck, ChevronDown, PhoneCall, UtensilsCrossed } from 'lucide-react';
 import { store } from '../../services/store';
 
 interface HeaderProps {
@@ -11,19 +11,19 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, activePath = '/' }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [segmentsDropdown, setSegmentsDropdown] = useState(false);
+  const [linesDropdown, setLinesDropdown] = useState(false);
   const companySettings = store.getCompanySettings();
-  const sectors = store.getSectors();
+  const categories = store.getCategories();
 
   const handleNavClick = (path: string) => {
     setMobileMenuOpen(false);
-    setSegmentsDropdown(false);
+    setLinesDropdown(false);
     onNavigate(path);
   };
 
   const navLinks = [
     { label: 'Início', path: '/' },
-    { label: 'Catálogo Digital', path: '/catalogo' },
+    { label: 'Catálogo Gastronomia', path: '/catalogo' },
     { label: 'Diferenciais', path: '/#diferenciais' },
     { label: 'Empresa', path: '/#empresa' },
     { label: 'Contato', path: '/#contato' },
@@ -36,11 +36,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-300 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Atendimento Especializado para Empresas em Todo o Brasil
+              <span className="w-2 h-2 rounded-full bg-[#A33239] animate-pulse" />
+              Uniformes Sob Medida para Restaurantes, Chefs & Hotelaria
             </span>
-            <span className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition">
-              <PhoneCall className="w-3 h-3 text-amber-400" />
+            <span className="inline-flex items-center gap-1 text-slate-300 hover:text-white transition">
+              <PhoneCall className="w-3 h-3 text-[#F1A8AE]" />
               {companySettings.phone}
             </span>
           </div>
@@ -48,8 +48,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
           <div className="flex items-center gap-3">
             <button
               onClick={() => handleNavClick('/admin')}
-              className="text-amber-400 hover:text-amber-300 font-semibold text-xs flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800/80 hover:bg-slate-800 transition"
-              title="Acesso rápido para demonstração"
+              className="text-white hover:bg-[#89272D] font-semibold text-xs flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#A33239] transition shadow-xs"
+              title="Acessar Painel Administrativo e Nota de Serviço"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Área Restrita / CRM</span>
@@ -73,47 +73,47 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
           <nav className="hidden lg:flex items-center gap-7">
             <button
               onClick={() => handleNavClick('/')}
-              className={`text-sm font-semibold transition hover:text-amber-600 ${
-                activePath === '/' ? 'text-amber-600 font-bold' : 'text-slate-700'
+              className={`text-sm font-semibold transition hover:text-[#A33239] ${
+                activePath === '/' ? 'text-[#A33239] font-bold' : 'text-slate-700'
               }`}
             >
               Início
             </button>
 
-            {/* Segments Dropdown */}
+            {/* Gastronomy Lines Dropdown */}
             <div className="relative">
               <button
-                onClick={() => setSegmentsDropdown(!segmentsDropdown)}
-                onMouseEnter={() => setSegmentsDropdown(true)}
-                className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-amber-600 transition py-2"
+                onClick={() => setLinesDropdown(!linesDropdown)}
+                onMouseEnter={() => setLinesDropdown(true)}
+                className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-[#A33239] transition py-2"
               >
-                Segmentos
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${segmentsDropdown ? 'rotate-180' : ''}`} />
+                Gastronomia
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${linesDropdown ? 'rotate-180' : ''}`} />
               </button>
 
-              {segmentsDropdown && (
+              {linesDropdown && (
                 <div 
-                  onMouseLeave={() => setSegmentsDropdown(false)}
+                  onMouseLeave={() => setLinesDropdown(false)}
                   className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 p-3 grid gap-1 animate-in fade-in slide-in-from-top-2 duration-150"
                 >
                   <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Selecione o Setor
+                    Linhas de Gastronomia
                   </div>
-                  {sectors.map((s) => (
+                  {categories.map((cat) => (
                     <button
-                      key={s.id}
-                      onClick={() => handleNavClick(`/catalogo?setor=${s.id}`)}
-                      className="flex items-start gap-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition group"
+                      key={cat.id}
+                      onClick={() => handleNavClick(`/catalogo?categoria=${cat.id}`)}
+                      className="flex items-center gap-3 p-2.5 rounded-xl text-left hover:bg-[#FDF2F3] transition group"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition">
-                        <span className="text-xs font-bold font-serif">{s.name.charAt(0)}</span>
+                      <div className="w-8 h-8 rounded-lg bg-[#FDF2F3] text-[#A33239] flex items-center justify-center shrink-0 group-hover:bg-[#A33239] group-hover:text-white transition">
+                        <UtensilsCrossed className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-800 group-hover:text-amber-600 transition">
-                          {s.name}
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-[#A33239] transition">
+                          {cat.name}
                         </div>
-                        <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                          {s.tagline}
+                        <div className="text-[11px] text-slate-500 line-clamp-1">
+                          Modelagens masculina, feminina e unissex
                         </div>
                       </div>
                     </button>
@@ -124,8 +124,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
 
             <button
               onClick={() => handleNavClick('/catalogo')}
-              className={`text-sm font-semibold transition hover:text-amber-600 ${
-                activePath.startsWith('/catalogo') ? 'text-amber-600 font-bold' : 'text-slate-700'
+              className={`text-sm font-semibold transition hover:text-[#A33239] ${
+                activePath.startsWith('/catalogo') ? 'text-[#A33239] font-bold' : 'text-slate-700'
               }`}
             >
               Catálogo Completo
@@ -133,21 +133,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
 
             <a
               href="#diferenciais"
-              className="text-sm font-semibold text-slate-700 hover:text-amber-600 transition"
+              className="text-sm font-semibold text-slate-700 hover:text-[#A33239] transition"
             >
               Diferenciais
             </a>
 
             <a
               href="#empresa"
-              className="text-sm font-semibold text-slate-700 hover:text-amber-600 transition"
+              className="text-sm font-semibold text-slate-700 hover:text-[#A33239] transition"
             >
               Empresa
             </a>
 
             <a
               href="#contato"
-              className="text-sm font-semibold text-slate-700 hover:text-amber-600 transition"
+              className="text-sm font-semibold text-slate-700 hover:text-[#A33239] transition"
             >
               Contato
             </a>
@@ -158,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
             {/* WhatsApp Direct button */}
             <a
               href={`https://wa.me/55${companySettings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                'Olá! Gostaria de falar com um especialista da Louzada Uniformes sobre modelos e orçamentos.'
+                'Olá! Gostaria de falar com um especialista da Louzada Uniformes sobre uniformes de gastronomia e orçamentos.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
             {/* Request Quote Button */}
             <button
               onClick={() => onOpenQuoteModal()}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 font-bold text-xs shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 transition transform active:scale-95"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#A33239] hover:bg-[#89272D] text-white font-bold text-xs shadow-md shadow-[#A33239]/25 hover:shadow-lg hover:shadow-[#A33239]/35 transition transform active:scale-95"
             >
               <span>SOLICITAR ORÇAMENTO</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
           <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={() => onOpenQuoteModal()}
-              className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-900 text-xs font-bold"
+              className="px-3 py-1.5 rounded-lg bg-[#A33239] text-white text-xs font-bold shadow-xs"
             >
               Orçamento
             </button>
@@ -212,20 +212,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
               </button>
             ))}
 
-            {/* Sectors mobile accordion */}
-            <div className="bg-slate-50 rounded-xl p-3">
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-                Nossos 4 Segmentos
+            {/* Gastronomy Lines mobile accordion */}
+            <div className="bg-[#FDF2F3] rounded-xl p-3 border border-[#F8D0D3]">
+              <div className="text-xs font-bold text-[#A33239] uppercase tracking-wider mb-2">
+                Linhas de Gastronomia
               </div>
               <div className="grid gap-1.5">
-                {sectors.map((s) => (
+                {categories.map((cat) => (
                   <button
-                    key={s.id}
-                    onClick={() => handleNavClick(`/catalogo?setor=${s.id}`)}
-                    className="text-left text-xs font-semibold text-slate-700 hover:text-amber-600 py-1 flex items-center justify-between"
+                    key={cat.id}
+                    onClick={() => handleNavClick(`/catalogo?categoria=${cat.id}`)}
+                    className="text-left text-xs font-semibold text-slate-800 hover:text-[#A33239] py-1 flex items-center justify-between"
                   >
-                    <span>• {s.name}</span>
-                    <span className="text-[10px] text-amber-700 bg-amber-100/60 px-1.5 py-0.5 rounded font-bold">Ver modelos</span>
+                    <span>• {cat.name}</span>
+                    <span className="text-[10px] text-white bg-[#A33239] px-1.5 py-0.5 rounded font-bold">Ver modelos</span>
                   </button>
                 ))}
               </div>
@@ -238,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
                 setMobileMenuOpen(false);
                 onOpenQuoteModal();
               }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500 text-slate-900 font-bold text-sm shadow"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#A33239] text-white font-bold text-sm shadow"
             >
               <span>SOLICITAR ORÇAMENTO ONLINE</span>
               <ArrowRight className="w-4 h-4" />
@@ -246,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
 
             <a
               href={`https://wa.me/55${companySettings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                'Olá! Gostaria de solicitar um orçamento pelo WhatsApp com a Louzada Uniformes.'
+                'Olá! Gostaria de solicitar um orçamento de uniformes gastronômicos pelo WhatsApp com a Louzada Uniformes.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -258,10 +258,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onNavigate, ac
 
             <button
               onClick={() => handleNavClick('/admin')}
-              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800"
+              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-[#A33239] hover:text-[#89272D]"
             >
-              <ShieldCheck className="w-4 h-4 text-slate-500" />
-              <span>Acessar Painel Administrativo / CRM</span>
+              <ShieldCheck className="w-4 h-4" />
+              <span>Acessar Painel Administrativo / Nota de Serviço</span>
             </button>
           </div>
         </div>

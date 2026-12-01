@@ -10,7 +10,7 @@ import {
 } from '../data/mockData';
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'louzada_products_v1',
+  PRODUCTS: 'louzada_products_gastronomia_v2',
   CUSTOMERS: 'louzada_customers_v1',
   OPPORTUNITIES: 'louzada_opportunities_v1',
   SALES: 'louzada_sales_v1',

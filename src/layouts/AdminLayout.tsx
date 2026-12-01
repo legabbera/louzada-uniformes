@@ -119,7 +119,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                       }}
                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
                         isActive
-                          ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
+                          ? 'bg-amber-500 text-white font-bold shadow-sm'
                           : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                       }`}
                     >
@@ -194,7 +194,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
             <button
               onClick={() => onNavigate('/admin/crm?action=new')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl shadow-xs transition"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl shadow-xs transition"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>+ Nova Negociação</span>

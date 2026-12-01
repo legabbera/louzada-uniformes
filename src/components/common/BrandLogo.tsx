@@ -31,11 +31,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         iconSizes[size]
       } ${
         isLight 
-          ? 'bg-gradient-to-br from-amber-500 to-amber-600 text-slate-900 shadow-amber-500/20' 
-          : 'bg-gradient-to-br from-[#0B192C] to-[#1E3E62] text-amber-400 shadow-slate-900/10 border border-slate-700/30'
+          ? 'bg-gradient-to-br from-[#A33239] to-[#722227] text-white shadow-[#A33239]/30 border border-white/15' 
+          : 'bg-gradient-to-br from-[#A33239] to-[#722227] text-white shadow-[#A33239]/20 border border-[#A33239]/20'
       }`}>
         <span className="font-extrabold text-sm sm:text-base font-serif">L</span>
-        <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-amber-500 rounded-full border-2 border-white" />
+        <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#0B192C] rounded-full border-2 border-white" />
       </div>
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">
@@ -44,8 +44,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           }`}>
             LOUZADA
           </span>
-          <span className={`font-semibold tracking-wider text-xs px-1.5 py-0.5 rounded ${
-            isLight ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-100 text-amber-700'
+          <span className={`font-bold tracking-wider text-xs px-1.5 py-0.5 rounded ${
+            isLight ? 'bg-[#A33239]/35 text-[#FCE7E8] border border-[#A33239]/50' : 'bg-[#FDF2F3] text-[#A33239] border border-[#F8D0D3]'
           }`}>
             UNIFORMES
           </span>
@@ -54,7 +54,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           <span className={`text-[10px] tracking-wide uppercase font-medium mt-1 ${
             isLight ? 'text-slate-400' : 'text-slate-500'
           }`}>
-            Roupas Profissionais & Corporativas
+            Alta Gastronomia & Hotelaria
           </span>
         )}
       </div>

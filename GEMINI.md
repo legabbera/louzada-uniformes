@@ -12,8 +12,11 @@ Este documento guarda o contexto permanente, arquitetura, módulos e personaliza
 
 ---
 
-## 2. Stack Tecnológica
+## 2. Stack Tecnológica & Identidade Visual
 * **Framework:** React 19 + TypeScript + Vite 8 + Tailwind CSS 3
+* **Cor Principal da Marca:** **Vinho `#A33239`** (substituindo integralmente o antigo amarelo/âmbar em toda a aplicação, com contraste branco `#FFFFFF` e suporte em azul-marinho profundo `#0B192C`).
+* **Foco Inicial de Mercado:** Atuação exclusiva no segmento de **Gastronomia & Hotelaria** (Dólmãs & Jalecos de Chef, Aventais Profissionais, Camisas & Polos de Salão e Calças Conforto Cozinha), com arquitetura pronta para ativar outros segmentos gradualmente no futuro.
+* **Hero Editorial:** Vídeo de alta gastronomia em tela cheia com overlay elegante escuro/vinho e destaque do título em **LETRAS MAIÚSCULAS** (`VESTEM A IDENTIDADE`) na cor `#A33239`.
 * **Ícones & Gráficos:** `lucide-react` e `recharts`
 * **Geração de PDF & Impressão:** `jspdf` + `html2canvas` + `@media print` (`@page` dinâmico para A4 e A5)
 * **Persistência:** `localStorage` via `src/services/store.ts` (pronto para futura migração a banco/Supabase)

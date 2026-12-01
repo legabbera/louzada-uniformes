@@ -237,7 +237,7 @@ export const ServiceNotesPage: React.FC<ServiceNotesPageProps> = ({
 
         <button
           onClick={handleOpenNew}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm rounded-2xl shadow-md transition active:scale-95"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black text-sm rounded-2xl shadow-md transition active:scale-95"
         >
           <Plus className="w-5 h-5" />
           <span>Nova Nota de Serviço</span>
@@ -435,7 +435,7 @@ export const ServiceNotesPage: React.FC<ServiceNotesPageProps> = ({
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="py-3 px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-2xl text-xs sm:text-sm font-black shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
+                    className="py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl text-xs sm:text-sm font-black shadow-sm flex items-center justify-center gap-2 transition active:scale-95"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Imprimir ({activeFormat})</span>

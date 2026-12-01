@@ -33,7 +33,7 @@ export const ClientCatalogView: React.FC<ClientCatalogViewProps> = ({
         </p>
         <button
           onClick={() => onNavigate('/catalogo')}
-          className="px-6 py-2.5 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl"
+          className="px-6 py-2.5 bg-amber-500 text-white font-bold text-xs rounded-xl"
         >
           Ir para o Catálogo Geral
         </button>
