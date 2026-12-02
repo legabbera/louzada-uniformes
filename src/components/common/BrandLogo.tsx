@@ -14,9 +14,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const isLight = variant === 'light';
   
   const iconSizes = {
-    sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-12 h-12',
+    sm: 'w-8 h-8',
+    md: 'w-11 h-11',
+    lg: 'w-14 h-14',
   };
 
   const titleSizes = {
@@ -27,15 +27,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <div className="flex items-center gap-3 select-none">
-      <div className={`relative flex items-center justify-center rounded-xl font-bold tracking-wider shadow-sm transition-transform hover:scale-105 ${
+      <div className={`relative flex items-center justify-center rounded-full overflow-hidden shrink-0 shadow-sm transition-transform hover:scale-105 ${
         iconSizes[size]
       } ${
         isLight 
-          ? 'bg-gradient-to-br from-[#A33239] to-[#722227] text-white shadow-[#A33239]/30 border border-white/15' 
-          : 'bg-gradient-to-br from-[#A33239] to-[#722227] text-white shadow-[#A33239]/20 border border-[#A33239]/20'
+          ? 'ring-2 ring-white/25 bg-white/5' 
+          : 'ring-2 ring-[#A33239]/20 bg-white'
       }`}>
-        <span className="font-extrabold text-sm sm:text-base font-serif">L</span>
-        <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#0B192C] rounded-full border-2 border-white" />
+        <img
+          src="/logo-louzada.png"
+          alt="Logo Louzada Uniformes"
+          className="w-full h-full object-contain"
+        />
       </div>
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">

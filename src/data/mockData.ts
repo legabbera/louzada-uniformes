@@ -556,7 +556,7 @@ export const INITIAL_SERVICE_NOTES: ServiceNote[] = [
     total: 511.30,
     createdAt: '2026-11-30T10:00:00Z',
     companyInfo: {
-      logoUrl: '',
+      logoUrl: '/logo-louzada.png',
       activityDescription: 'Confecção de Uniformes, Roupas e Acessórios',
       phones: '21 976295917',
       website: 'www.louzadauniformes.com.br',

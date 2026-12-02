@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
 import { ServiceNote } from '../../types';
 import { formatCurrency, formatDate } from '../../utils/formatters';
-import { Image as ImageIcon } from 'lucide-react';
 
 interface ServiceNoteDocumentProps {
   note: ServiceNote;
@@ -53,25 +52,15 @@ export const ServiceNoteDocument = forwardRef<HTMLDivElement, ServiceNoteDocumen
       {/* 1. CABEÇALHO COM LOGO QUADRADA E DADOS DA EMPRESA */}
       <div className="border-2 border-slate-900 flex flex-row">
         
-        {/* Espaço para a Logo em Formato Quadrado (conforme solicitado pelo usuário) */}
-        <div className={`border-r-2 border-slate-900 flex flex-col items-center justify-center p-2 relative bg-slate-50/50 ${
+        {/* Espaço para a Logo em Formato Quadrado (1:1) */}
+        <div className={`border-r-2 border-slate-900 flex flex-col items-center justify-center p-2 relative bg-white ${
           isA5 ? 'w-24 h-24' : 'w-32 h-32'
-        } shrink-0`}>
-          {company.logoUrl ? (
-            <img
-              src={company.logoUrl}
-              alt="Logo da Empresa"
-              className="w-full h-full object-contain aspect-square"
-            />
-          ) : (
-            <div className="flex flex-col items-center justify-center text-center p-1 border-2 border-dashed border-slate-300 w-full h-full rounded bg-white">
-              <ImageIcon className={`${isA5 ? 'w-5 h-5' : 'w-8 h-8'} text-slate-400 mb-1`} />
-              <span className="text-[9px] font-bold text-slate-500 uppercase leading-tight">
-                Logo Quadrada
-              </span>
-              <span className="text-[7px] text-slate-400 mt-0.5">(1:1)</span>
-            </div>
-          )}
+        } shrink-0 aspect-square`}>
+          <img
+            src={company.logoUrl || '/logo-louzada.png'}
+            alt="Logo Louzada Uniformes"
+            className="w-full h-full object-contain aspect-square"
+          />
 
           {isEditable && (
             <label className="absolute inset-0 bg-black/40 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer text-[10px] font-bold text-center p-1 rounded">

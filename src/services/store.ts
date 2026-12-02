@@ -508,7 +508,7 @@ class Store {
         discount: discount,
         total: total,
         companyInfo: note.companyInfo || {
-          logoUrl: '',
+          logoUrl: '/logo-louzada.png',
           activityDescription: 'Confecção de Uniformes, Roupas e Acessórios',
           phones: '21 976295917',
           website: 'www.louzadauniformes.com.br',

@@ -52,7 +52,7 @@ export const ServiceNoteModal: React.FC<ServiceNoteModalProps> = ({
   const [items, setItems] = useState<ServiceNoteItem[]>([]);
 
   // Company Info
-  const [companyLogoUrl, setCompanyLogoUrl] = useState('');
+  const [companyLogoUrl, setCompanyLogoUrl] = useState('/logo-louzada.png');
   const [companyActivity, setCompanyActivity] = useState('Confecção de Uniformes, Roupas e Acessórios');
   const [companyPhones, setCompanyPhones] = useState('21 976295917');
   const [companyWebsite, setCompanyWebsite] = useState('www.louzadauniformes.com.br');
@@ -88,7 +88,7 @@ export const ServiceNoteModal: React.FC<ServiceNoteModalProps> = ({
       setItems(noteToEdit.items || []);
 
       if (noteToEdit.companyInfo) {
-        setCompanyLogoUrl(noteToEdit.companyInfo.logoUrl || '');
+        setCompanyLogoUrl(noteToEdit.companyInfo.logoUrl || '/logo-louzada.png');
         setCompanyActivity(noteToEdit.companyInfo.activityDescription || '');
         setCompanyPhones(noteToEdit.companyInfo.phones || '');
         setCompanyWebsite(noteToEdit.companyInfo.website || '');
